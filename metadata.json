@@ -1,0 +1,6 @@
+{
+  "name": "infin8 studio",
+  "description": "Mock landing page prototype for infin8, an independent games company founded 50/50 by Harry and Jordan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Dark neutral base (studio canvas) */
+  --color-obsidian-950: #0b0c0e;
+  --color-obsidian-900: #111316;
+  --color-obsidian-850: #15181c;
+  --color-obsidian-800: #1c2026;
+  --color-obsidian-700: #292f38;
+  --color-obsidian-600: #3c4450;
+
+  /* infin8 studio brand: deep green primary + violet secondary */
+  --color-forest-900: #0b2c23;
+  --color-forest-800: #0f3f31;
+  --color-forest-700: #145a46;
+  --color-forest-600: #1a7359;
+  --color-forest-400: #4ade9d;
+  --color-forest-300: #7ae8b8;
+
+  --color-violet-900: #221738;
+  --color-violet-700: #4c2d8a;
+  --color-violet-500: #8b5cf6;
+  --color-violet-400: #a78bfa;
+  --color-violet-300: #c4b5fd;
+
+  /* GRAFT: West Yorkshire retained gritstone & amber palette */
+  --color-grit-950: #0c0b0a;
+  --color-grit-900: #12110f;
+  --color-grit-850: #171513;
+  --color-grit-800: #1e1b18;
+  --color-grit-700: #2b2722;
+  --color-grit-600: #3d3730;
+  --color-stone-400: #a89f91;
+  --color-stone-300: #c9c1b6;
+  --color-stone-100: #f2ede4;
+  --color-amber-core: #d9952a;
+  --color-amber-bright: #e9ae46;
+  --color-amber-muted: #9e6c1e;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian-950);
+    color: var(--color-stone-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-obsidian-950);
+    color: var(--color-stone-100);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(139, 92, 246, 0.38);
+    color: #f8f6f2;
+  }
+
+  /* High-visibility focus ring combining crisp offset + violet/green dual cue (not colour alone) */
+  :focus-visible {
+    outline: 2px solid var(--color-violet-300);
+    outline-offset: 3px;
+    box-shadow:
+      0 0 0 2px var(--color-obsidian-950),
+      0 0 0 6px rgba(26, 115, 89, 0.55);
+  }
+
+  /* GRAFT-scoped focus ring retains amber/gritstone identity */
+  .graft-surface:focus-visible,
+  .graft-surface :focus-visible {
+    outline: 2px solid var(--color-amber-bright);
+    outline-offset: 3px;
+    box-shadow:
+      0 0 0 2px var(--color-grit-950),
+      0 0 0 6px rgba(217, 149, 42, 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Subtle dark surface grain generated purely via inline SVG data URI */
+.gritstone-grain {
+  position: relative;
+}
+
+.gritstone-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+
+/* infin8 studio panel surface (deep green + hint of violet sheen on dark base) */
+.studio-panel {
+  background-color: var(--color-obsidian-850);
+  background-image:
+    radial-gradient(ellipse 85% 55% at 15% 0%, rgba(20, 90, 70, 0.22), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 95% 100%, rgba(139, 92, 246, 0.10), transparent 65%);
+}
+
+/* GRAFT retained gritstone stone masonry panel */
+.stone-panel {
+  background-color: var(--color-grit-850);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(217, 149, 42, 0.065), transparent 70%),
+    linear-gradient(180deg, rgba(255, 248, 236, 0.02) 0%, transparent 100%);
+}
+
+/* Hero backdrop: subtle horizontal texture + sparing green-to-violet ambient glow */
+.studio-strata {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(242, 237, 228, 0.015) 0px,
+      rgba(242, 237, 228, 0.015) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(ellipse 60% 52% at 72% 36%, rgba(20, 90, 70, 0.24), transparent 68%),
+    radial-gradient(ellipse 46% 44% at 86% 62%, rgba(139, 92, 246, 0.16), transparent 68%),
+    radial-gradient(ellipse 45% 40% at 10% 88%, rgba(15, 63, 49, 0.16), transparent 70%);
+}
+
+/* Sparing green-to-violet gradient text utility (wordmark accent & eyebrows) */
+.infin8-gradient-text {
+  background-image: linear-gradient(95deg, #4ade9d 0%, #7ae8b8 38%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle interactive lift & glow for studio cards */
+.studio-card-hover {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(122, 232, 184, 0.38);
+  box-shadow:
+    0 12px 30px -16px rgba(20, 90, 70, 0.45),
+    0 0 0 1px rgba(139, 92, 246, 0.16);
+}
+
+/* GRAFT-specific subtle amber hover lift & glow */
+.graft-card-hover {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.graft-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(217, 149, 42, 0.48);
+  box-shadow: 0 12px 30px -16px rgba(217, 149, 42, 0.25);
+}
+
+/* Consistent interactive button tactile press */
+.interactive-control {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.interactive-control:hover {
+  transform: translateY(-1px);
+}
+
+.interactive-control:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
